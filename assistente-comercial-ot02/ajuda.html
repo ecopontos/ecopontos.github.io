@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajuda | Viabilidade de coleta comercial</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ajuda.css">
+</head>
+<body id="inicio">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+      </div>
+      <div><strong>Viabilidade de coleta</strong><span>Assistente de dimensionamento comercial</span></div>
+    </div>
+    <a class="open-form" href="index.html">Abrir formulário</a>
+  </header>
+  <main>
+    <div class="heading">
+      <p class="eyebrow">Ajuda · OT SMMADS 02/2024</p>
+      <h1>Como preencher a solicitação comercial</h1>
+      <p>Se você já começou a preencher, volte à aba original para continuar. Os dados ficam no navegador e podem ser perdidos se você fechar ou recarregar o formulário.</p>
+    </div>
+    <div class="guide">
+      <nav aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <a href="#preencher">Preenchimento</a>
+        <a href="#exemplo">Exemplo de cálculo</a>
+        <a href="#pendencias">Dúvidas e pendências</a>
+        <a href="#documentos">PDFs e documentação</a>
+      </nav>
+      <article class="panel" aria-label="Guia de uso">
+        <section id="preencher">
+          <h2>Preenchimento</h2>
+          <p>Separe os dados cadastrais, a planta do imóvel e as frequências de coleta do endereço ou do contrato. O assistente não consulta as rotas automaticamente.</p>
+          <ol class="steps">
+            <li><h3>Identifique o empreendimento</h3>
+              <p>Informe nome, endereço, inscrição imobiliária e e-mail. Preencha o nome e o CPF ou CNPJ do empreendedor e do responsável pelo pedido, mesmo quando forem a mesma pessoa.</p></li>
+            <li><h3>Confira as características do imóvel</h3>
+              <p>Responda às duas perguntas sobre condomínio. Informe a área total construída em m², a população atendida e a previsão de entrega. Confira a data do formulário.</p></li>
+            <li><h3>Separe a área útil por atividade</h3>
+              <p>Selecione a atividade e digite a área útil correspondente. Use <strong>+ Adicionar</strong> para incluir outra atividade. Por exemplo, para uma loja de 80 m² com escritório de 20 m², informe duas linhas. A área útil considerada será de 100 m².</p></li>
+            <li><h3>Informe a coleta de cada tipo de resíduo</h3>
+              <p>Selecione a região e indique se há coleta pública de orgânicos e de vidro. Responda à pergunta sobre bebidas em vidro. Escolha quantas vezes por semana cada tipo de resíduo é recolhido e informe o <a href="#vidro">volume de vidro</a>.</p>
+              <p>Confira as capacidades sugeridas e selecione outra opção se o projeto exigir. Marque <strong>Frequências conferidas para o endereço ou contrato</strong> após verificar os dados.</p></li>
+            <li><h3>Verifique os depósitos e o acesso</h3>
+              <p>Digite a testada, que é a medida da frente do imóvel em metros. Confira o comprimento mínimo indicado para o depósito externo. Verifique na planta se os equipamentos cabem e se há espaço para circulação e manobra. Registre as decisões técnicas em <strong>Observações</strong>.</p></li>
+          </ol>
+          <p class="note">No celular, toque em <strong>Ver resultado</strong> no início do formulário para ir direto ao dimensionamento e à lista de pendências.</p>
+        </section>
+        <section id="exemplo">
+          <h2>Exemplo de cálculo</h2>
+          <p>Considere um escritório administrativo de <strong>100 m²</strong> sem geração de vidro. As frequências abaixo são fictícias. Use as do seu endereço no formulário.</p>
+          <table>
+            <caption>Volumes por recolhimento para o escritório de exemplo</caption>
+            <thead><tr><th scope="col">Resíduo</th><th scope="col">Coletas por semana</th><th scope="col">Volume</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="dot seco"></span>Reciclável seco</th><td>3</td><td>42 L</td></tr>
+              <tr><th scope="row"><span class="dot organico"></span>Orgânico</th><td>2</td><td>1,8 L</td></tr>
+              <tr><th scope="row"><span class="dot vidro"></span>Vidro</th><td>0</td><td>0 L</td></tr>
+              <tr><th scope="row"><span class="dot rejeito"></span>Rejeito</th><td>3</td><td>16,8 L</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="2">Volume total calculado</th><td>60,6 L</td></tr></tfoot>
+          </table>
+          <p>Para o reciclável seco, o assistente multiplica o índice diário do escritório (0,3 L/m²), a área (100 m²), o fator de frequência (2) e a parcela de secos (70%). O resultado é <strong>42 L por recolhimento</strong>.</p>
+          <p>O total soma os quatro volumes para dimensionar o armazenamento. As coletas podem ocorrer em dias diferentes. Para obter a quantidade de contentores, o assistente divide o volume pela capacidade escolhida e arredonda para cima.</p>
+        </section>
+        <section id="pendencias">
+          <h2>Dúvidas e pendências</h2>
+          <p>Consulte <strong>Conferência</strong> no formulário. Os avisos em amarelo indicam o que precisa de revisão. Selecione uma dúvida para ver como proceder.</p>
+          <details id="vidro" open>
+            <summary>O que preencher no campo de vidro?</summary>
+            <p>Informe o volume em litros por recolhimento definido pelo responsável técnico. Use zero e selecione <strong>Sem geração/coleta</strong> apenas se não houver geração. A ausência de coleta pública, por si só, não significa volume zero. Se houver venda de bebidas em vidro, confira a previsão de recipiente exclusivo.</p>
+          </details>
+          <details>
+            <summary>Por que o volume total aparece como um traço?</summary>
+            <p>O total depende dos quatro volumes. Confira se cada linha de atividade tem uma área maior que zero, remova linhas vazias com o botão × e revise as frequências. Verifique também se preencheu o volume de vidro.</p>
+          </details>
+          <details>
+            <summary>Por que o assistente pede uma justificativa técnica?</summary>
+            <p>Algumas frequências não têm fator de cálculo na tabela do assistente. Certas atividades, como hotéis, dependem de outro método. Confira os dados e, se o pedido continuar, informe o volume calculado pelo responsável técnico e descreva o critério usado para cada tipo de resíduo solicitado. Mantenha a frequência real.</p>
+          </details>
+          <details>
+            <summary>Como informar a coleta privada de orgânicos?</summary>
+            <p>Escolha <strong>Não</strong> em <strong>Coleta pública de orgânicos</strong>. Identifique a empresa licenciada ou a situação da contratação e informe a frequência prevista. Preencha a capacidade diferente de 120 L somente se ela constar do contrato. Confira os documentos adicionais na lista do formulário.</p>
+          </details>
+          <details>
+            <summary>Por que preciso confirmar a frequência de novo?</summary>
+            <p>Ao mudar a região, a frequência ou certos dados da coleta, o assistente desmarca a confirmação. Confira os dados atualizados e marque a opção novamente. Se algum tipo de resíduo ultrapassar 5.000 L, confira também a frequência indicada na taxa municipal.</p>
+          </details>
+          <details>
+            <summary>O que fazer se aparecer “Equipamento especial”?</summary>
+            <p>Consulte as opções no memorial e registre a solução prevista nas observações para análise técnica. Os campos de contentor ficam em branco para caixas e pontos de entrega voluntária (PEVs). Se aparecer uma faixa sem regra explícita, peça a avaliação do responsável técnico.</p>
+          </details>
+          <details>
+            <summary>Como interpretar a indicação de recuo?</summary>
+            <p>O assistente indica recuo para a parada do caminhão quando a soma dos volumes supera 2.400 L. Confira na planta as condições de acesso e parada com o responsável técnico, inclusive quando a estimativa ficar abaixo desse limite.</p>
+          </details>
+        </section>
+        <section id="documentos">
+          <h2>PDFs e documentação</h2>
+          <p>Quando aparecer <strong>Pronto para conferir</strong>, revise os dados e baixe os dois arquivos. Se alterar o formulário depois, baixe ambos novamente.</p>
+          <dl>
+            <dt>Baixar formulário PDF</dt>
+            <dd>Gera o pedido com campos editáveis. Com pendências, você pode confirmar o download de um <strong>rascunho</strong>. Resolva as pendências e confira os campos antes de assinar.</dd>
+            <dt>Baixar memorial de cálculo</dt>
+            <dd>Gera um documento auxiliar com atividades, volumes, equipamentos, justificativas e avisos. Anexe o memorial ao processo junto com o formulário.</dd>
+          </dl>
+          <p>Revise a lista em <strong>Documentação</strong>, incluindo a responsabilidade técnica e as plantas com depósitos, acessos e parada do coletor. O assistente não envia o pedido. A assinatura e o protocolo são feitos separadamente.</p>
+          <a href="https://www.pmf.sc.gov.br/arquivos/arquivos/pdf/13_08_2024_15.52.12.893e1b67098c2f5c9b6704da2fe84ca0.pdf" target="_blank" rel="noopener noreferrer">Consultar a OT SMMADS 02/2024 (PDF)</a>
+        </section>
+        <footer><a href="#inicio">Voltar ao início ↑</a></footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

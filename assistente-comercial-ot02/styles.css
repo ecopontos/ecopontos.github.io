@@ -9,3 +9,6 @@ output{min-height:42px;border:1px solid #e4eded;border-radius:7px;display:flex;a
 @media(max-width:530px){main{padding:18px 11px}.intro{flex-direction:column;gap:10px}.intro button{padding:8px 12px}.topbar{padding:12px;align-items:flex-start}.brand-mark{width:36px;height:36px}.norma{border:0;white-space:normal;max-width:90px;padding:2px;text-align:right}.norma span{display:none}.brand strong{font-size:.96rem}.brand span{font-size:.73rem}.panel{padding:14px}.two,.fraction-inputs{grid-template-columns:1fr}.activity{grid-template-columns:minmax(0,1fr) 93px 33px;gap:5px}button.icon{padding:7px 5px}.activity select{padding:8px 5px}.manual{grid-template-columns:1fr}.section-head .muted{display:none}.total strong{font-size:1.45rem}.fraction-inputs .manual{grid-column:auto}}
 
 .intro-buttons{display:flex;gap:12px;align-items:center;flex:none}.jump{display:none;font-size:.9rem;font-weight:650}#downloadStatus{margin-bottom:14px}@media(max-width:900px){.jump{display:inline}}
+.help-link{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-weight:650;text-underline-offset:3px}
+.help-link:hover{color:var(--blue)}
+@media(max-width:900px){.intro{flex-wrap:wrap;gap:10px}.intro-buttons{flex-wrap:wrap;max-width:100%}}
