@@ -1,0 +1,94 @@
+{
+  "id": "SMMADS-OT02-2024",
+  "versao_motor": "1.0.0",
+  "documento": "Orientação Técnica SMMADS nº 02/2024 — Empreendimento comercial",
+  "documento_sha256": "4a6600d68798f7898143d1e04409a66ab7e6a901544af8b89bec1077189544a0",
+  "fonte": "https://www.pmf.sc.gov.br/arquivos/arquivos/pdf/13_08_2024_15.52.12.893e1b67098c2f5c9b6704da2fe84ca0.pdf",
+  "paginas": {"formula":3,"atividades":[4,5],"equipamentos":[5,6,7],"acessibilidade":[8,9],"depositos":[9,10],"area_servico":[11,12,13],"documentacao":[2,3,13,14]},
+  "formula": "V = n * A * f * K",
+  "frequencias": {
+    "seco": {"6":1,"3":2,"2":3,"1":6},
+    "rejeito": {"6":1,"3":2},
+    "organico": {"2":3},
+    "vidro": {}
+  },
+  "atividades": [
+    {"id":"escritorio","nome":"Escritórios administrativos","classe":"Normal","n":0.3,"K":{"seco":0.7,"rejeito":0.28,"organico":0.02}},
+    {"id":"loja","nome":"Lojas em geral","classe":"Alta","n":0.7,"K":{"seco":0.7,"rejeito":0.3,"organico":0.02}},
+    {"id":"apart","nome":"Apart-hotéis","classe":"Alta","n":0.7,"metodo":"OT01","K":null},
+    {"id":"hotel","nome":"Hotéis e pensões","classe":"Muito alta","n":1,"metodo":"OT01","K":null},
+    {"id":"restaurante","nome":"Bares, restaurantes, lanchonetes e similares","classe":"Muito alta","n":1,"K":{"seco":0.4,"rejeito":0.1,"organico":0.5},"alimentos":true},
+    {"id":"escola","nome":"Colégios e escolas","classe":"Normal","n":0.3,"K":{"seco":0.4,"rejeito":0.45,"organico":0.15}},
+    {"id":"creche","nome":"Creches, maternais e jardins de infância","classe":"Alta","n":0.7,"K":{"seco":0.3,"rejeito":0.56,"organico":0.14}},
+    {"id":"consultorio","nome":"Consultórios, ambulatórios e enfermarias","classe":"Normal","n":0.3,"K":{"seco":0.6,"rejeito":0.38,"organico":0.02},"saude":true},
+    {"id":"farmacia","nome":"Farmácias","classe":"Alta","n":0.7,"K":{"seco":0.2,"rejeito":0.76,"organico":0.04},"saude":true},
+    {"id":"asilo","nome":"Asilos e casas de repouso","classe":"Normal","n":0.3,"metodo":"OT01","K":null,"saude":true},
+    {"id":"hospital","nome":"Hospitais e maternidades","classe":"Muito alta","n":1,"metodo":"OT01","K":null,"saude":true},
+    {"id":"garagem","nome":"Garagens fechadas e estacionamentos","classe":"Baixa","n":0.1,"K":{"seco":0.5,"rejeito":0.49,"organico":0.01}},
+    {"id":"auditorio","nome":"Auditórios","classe":"Baixa","n":0.1,"K":{"seco":0.5,"rejeito":0.49,"organico":0.01}},
+    {"id":"outro","nome":"Outra atividade (conferência técnica)","metodo":"MANUAL","K":null}
+  ],
+  "fracoes": {
+    "seco": {"nome":"Reciclável seco","cor":"Azul claro","modelo":"Europeu","acondicionamento":"Sacos translúcidos fechados"},
+    "organico": {"nome":"Orgânico","cor":"Marrom","modelo":"Europeu","acondicionamento":"Sem saco ou saco compostável"},
+    "vidro": {"nome":"Vidro","cor":"Verde","modelo":"Europeu","acondicionamento":"Sem sacos"},
+    "rejeito": {"nome":"Indiferenciado/rejeito","cor":"Cinza","modelo":"Americano","acondicionamento":"Sacos pretos fechados"}
+  },
+  "conteineres": {
+    "seco": [
+      {"max_inclusivo":1000,"capacidades_l":[240]},
+      {"min_exclusivo":1000,"max_exclusivo":5000,"capacidades_l":[1000]}
+    ],
+    "rejeito": [
+      {"max_inclusivo":1000,"capacidades_l":[240]},
+      {"min_exclusivo":1000,"max_exclusivo":5000,"capacidades_l":[240,1000],"capacidade_regional":1000,"regioes_permitidas":["continente","norte"]}
+    ],
+    "organico": [{"capacidades_l":[120]}],
+    "vidro": [
+      {"max_inclusivo":2000,"capacidades_l":[240,660,1000]},
+      {"min_exclusivo":2001,"requer_coleta_publica":true,"capacidades_l":[240,660,1000]}
+    ]
+  },
+  "equipamentos_especiais": {
+    "seco": [
+      {"min_exclusivo":5000,"max_exclusivo":14000,"tipo":"Caixa estacionária fechada","capacidades":[{"capacidade_l":7000,"limite_volume_l":7000}]},
+      {"min_exclusivo":14001,"tipo":"Caixa compactadora estacionária","compactacao":"2:1","capacidades":[{"capacidade_l":7000,"limite_volume_l":14000},{"capacidade_l":12000,"limite_volume_l":24000},{"capacidade_l":15000,"limite_volume_l":30000},{"capacidade_l":17000,"limite_volume_l":34000},{"capacidade_l":20000,"limite_volume_l":40000}]},
+      {"min_exclusivo":14001,"tipo":"Caixa estacionária sem compactação","capacidades":[{"capacidade_l":20000,"limite_volume_l":20000},{"capacidade_l":30000,"limite_volume_l":30000}]}
+    ],
+    "rejeito":[
+      {"min_exclusivo":5001,"max_exclusivo":14000,"tipo":"Caixa estacionária fechada","capacidades":[{"capacidade_l":5000,"limite_volume_l":5000}]},
+      {"min_exclusivo":14001,"tipo":"Caixa compactadora estacionária","compactacao":"3:1","capacidades":[{"capacidade_l":7000,"limite_volume_l":21000},{"capacidade_l":12000,"limite_volume_l":36000},{"capacidade_l":15000,"limite_volume_l":45000},{"capacidade_l":17000,"limite_volume_l":51000},{"capacidade_l":20000,"limite_volume_l":60000}]},
+      {"min_exclusivo":14001,"tipo":"Caixa estacionária sem compactação","capacidades":[{"capacidade_l":20000,"limite_volume_l":20000},{"capacidade_l":30000,"limite_volume_l":30000}]}
+    ],
+    "vidro":[{"min_exclusivo":2001,"requer_sem_coleta_publica":true,"tipo":"PEV de vidro","capacidades":[{"capacidade_l":2500,"limite_volume_l":2500}]}]
+  },
+  "acessibilidade": {"recuo_volume_total_maior_que_l":2400,"largura_rebaixo_min_m":1.8,"rebaixo_distinto_garagem":true,"pev_distancia_alternativa_max_m":500,"altura_cobertura_pev_min_m":9.5},
+  "depositos": {
+    "limite_volume_l":5000,
+    "acesso_interno_altura_min_m":2.1,
+    "acesso_interno_largura_min_m":1.8,
+    "abertura_externo_min_m":1.8,
+    "parede_externo_altura_max_m":1.2,
+    "profundidade_externo_max_m":5,
+    "testada_comprimento":[{"max_inclusivo":10,"comprimento_m":1.3},{"min_exclusivo":10,"max_inclusivo":15,"comprimento_m":1.9},{"min_exclusivo":15,"max_inclusivo":25,"comprimento_m":2.5},{"min_exclusivo":25,"comprimento_m":3.15}]
+  },
+  "coleta_grandes_geradores":{"volume_por_fracao_maior_que_l":5000,"fonte":"frequência estipulada na taxa de coleta da PMF (p. 7)","taxa_3":"Pode disponibilizar 1 coleta semanal por tipo; coletas adicionais contratadas.","taxa_6":"Pode disponibilizar pelo menos 1 coleta por tipo e distribuir as 3 restantes pelas maiores frações."},
+  "tratamento": {
+    "organico_sem_rota":"Contratar empresa licenciada para destinação e tratamento; informar frequência. Outros contentores somente conforme contrato (p. 6–7).",
+    "vidro_volume":"Volume dimensionado pelo responsável técnico (Tabela 1); a OT não define fórmula comercial.",
+    "saude_especiais":"Resíduos perigosos e de saúde não são abrangidos pelos índices da Tabela 2.",
+    "misto_residencial":"Fora do escopo deste módulo; depende também da OT 01.",
+    "sem_normalizacao":true,
+    "lacunas_equipamentos":"Encaminhar para provisão manual e conferência; não interpolar faixas.",
+    "frequencia_nao_tabelada":"Não extrapolar f; solicitar volume e justificativa do responsável técnico."
+  },
+  "documentos_base":["Formulário padrão","Documento de responsabilidade técnica","Memorial de volume, equipamentos e áreas dos depósitos","Plantas baixas com depósitos, equipamentos, parada do coletor e acessos"],
+  "documentos_coleta_privada":["Declaração de possibilidade de execução de serviço","Contrato e licenças da empresa contratada; CNDs conforme OT"],
+  "decisoes_implementacao": {
+    "quantidade_contentores":"Arredondar para cima a razão volume/capacidade; sem frações de equipamentos. Usar valor não arredondado para a decisão de faixa.",
+    "varias_atividades":"Somar produção diária por componente. Índice e coeficientes equivalentes ponderados pela contribuição de geração para o PDF, com detalhamento no memorial. Não normalizar frações.",
+    "total_recuo":"Somar os volumes por recolhimento das frações informadas para o campo volume total do formulário. Trata-se de soma de dimensionamento (não uma afirmação de coleta simultânea); sujeita a conferência.",
+    "equipamentos_especiais":"Não converter caixas ou PEV em contentores nos campos do PDF. Indicar memorial e solicitar conferência.",
+    "capacidade_contentor":"Quando existem diversas opções permitidas, solicitar escolha do responsável; primeira opção é a sugestão inicial, não exigência exclusiva."
+  }
+}

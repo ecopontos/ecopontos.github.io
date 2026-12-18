@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistente de viabilidade de coleta | Comercial</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 5-4 5 4M12 3v8M4 11l.2 8h7.5M4 11l4-3M4 11l4 4M20 11l-.2 8h-7.5M20 11l-4-3M20 11l-4 4"/></svg></div><div><strong>Viabilidade de coleta</strong><span>Assistente de dimensionamento comercial</span></div></div><div class="norma">OT SMMADS 02/2024 <span id="versao">· v1.0</span></div></header>
+<main>
+<div class="intro"><div><h1>Nova solicitação comercial</h1><p>Preencha os dados, calcule os volumes de resíduos e gere o formulário preenchível para conferência e assinatura.</p></div><div class="intro-buttons"><a href="#resultado" class="jump">Ver resultado</a><button id="limpar" class="secondary" type="button">Limpar formulário</button></div></div>
+<div id="boot" class="notice" role="status">Carregando as regras e o modelo do formulário…</div>
+<div id="workspace" class="workspace" hidden>
+<form id="dados" class="editor" autocomplete="off">
+<section class="panel"><div class="section-head"><h2>Identificação</h2><span class="muted">Dados do requerente</span></div><div class="fields two">
+<label class="wide">Nome do empreendimento <input id="cadastro_nome_empreendimento" required maxlength="120" placeholder="Nome do empreendimento"></label>
+<label class="wide">Endereço <input id="cadastro_endereco" required maxlength="170" placeholder="Logradouro, número, bairro"></label>
+<label>Inscrição imobiliária <input id="cadastro_inscricao_imobiliaria" required maxlength="50"></label>
+<label>E-mail <input id="cadastro_email" required type="email" maxlength="100"></label>
+<label>Empreendedor <input id="cadastro_empreendedor" required maxlength="120"></label>
+<label>CPF ou CNPJ do empreendedor <input id="cadastro_empreendedor_cpf_cnpj" inputmode="numeric" maxlength="24"></label>
+<label>Responsável pelo pedido <input id="cadastro_responsavel_pedido" required maxlength="120"></label>
+<label>CPF ou CNPJ do responsável <input id="cadastro_responsavel_cpf_cnpj" inputmode="numeric" maxlength="24"></label>
+</div></section>
+<section class="panel"><div class="section-head"><h2>Características do imóvel</h2></div><div class="fields two">
+<label>Condomínio vertical <select id="uso_condominio_vertical"><option value="">Não informado</option><option>Sim</option><option>Não</option></select></label>
+<label>Condomínio horizontal <select id="uso_condominio_horizontal"><option value="">Não informado</option><option>Sim</option><option>Não</option></select></label>
+<label>Área total construída (m²) <input type="number" min="0" step="any" id="uso_area_total_construida_m2"></label>
+<label>População total atendida <input type="number" min="0" step="1" id="uso_populacao_total_atendida"></label>
+<label>Previsão de entrega <input type="month" id="previsao"></label>
+<label>Data do formulário <input type="date" id="data"></label>
+</div></section>
+<section class="panel"><div class="section-head"><div><h2>Atividades comerciais</h2><p class="muted">Informe a área útil de cada atividade, sem incluir áreas não computadas.</p></div><button type="button" class="secondary small" id="addAtividade">+ Adicionar</button></div>
+<div id="atividades"></div>
+<div class="section-foot"><span>Área útil considerada</span><strong id="area">—</strong></div>
+<div class="note" id="atividadeNote" hidden></div></section>
+<section class="panel"><div class="section-head"><div><h2>Coleta e volumes</h2><p class="muted">Informe a frequência para o endereço. A plataforma não consulta a cobertura automaticamente.</p></div></div>
+<div class="fields two">
+<label>Região <select id="regiao"><option value="">Não informada</option><option value="continente">Continente</option><option value="norte">Norte da ilha</option><option value="outra">Demais regiões</option></select></label>
+<label>Coleta pública de orgânicos <select id="organicoPublico"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
+<label>Coleta pública de vidro <select id="vidroPublico"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
+<label>Comercializa bebidas engarrafadas em vidro? <select id="vidroObrigatorio"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
+<label class="wide" id="empresaWrap" hidden>Empresa licenciada / situação da contratação de orgânicos <input id="empresaOrganico" maxlength="180"></label>
+<label class="wide" id="capacidadeWrap" hidden>Capacidade de contentor prevista no contrato (L, se diferente de 120) <input type="number" id="capacidadeOrganicoContrato" min="1" step="any"><span class="hint">Somente quando consta do contrato.</span></label>
+</div>
+<div id="fracoes"></div>
+<label class="check"><input type="checkbox" id="frequenciaConfirmada"> Frequências conferidas para o endereço ou contrato</label>
+<label class="check" id="taxaWrap" hidden><input type="checkbox" id="taxaConfirmada"> Frequência para caixas conferida conforme taxa municipal (§ 5)</label>
+</section>
+<section class="panel"><div class="section-head"><h2>Depósitos e acessibilidade</h2></div><div class="fields two">
+<label>Testada do imóvel (m) <input type="number" id="testada" min="0" step="any"></label>
+<label>Depósitos comportam os contentores? <select id="deposito"><option value="">Não conferido</option><option>Sim</option><option>Não</option></select></label>
+<label>Comprimento mínimo do depósito externo <output id="comprimento">—</output></label>
+<label>Recuo do caminhão coletor <output id="recuo">—</output></label>
+<label class="wide">Observações do responsável técnico (equipamentos especiais, projetos, frequência, exceções)<textarea id="observacoes" rows="4" placeholder="Registrar decisões de dimensionamento que exigem conferência."></textarea></label>
+</div><div class="note" id="acessibilidadeNota">Confira as plantas, acessos e dimensões dos depósitos conforme os §§ 6 a 8 da OT.</div></section>
+</form>
+<aside class="summary" id="resultado">
+<div class="panel summary-panel">
+<div class="summary-heading"><div><h2>Dimensionamento</h2><p class="muted">Litros por recolhimento</p></div><span class="status" id="status">Em preenchimento</span></div>
+<div class="summary-actions"><button type="button" class="primary" id="exportar" disabled>Baixar formulário PDF</button><button type="button" class="secondary" id="memorial" disabled>Baixar memorial de cálculo</button></div>
+<p id="downloadStatus" class="hint" role="status">O PDF mantém os 89 campos editáveis do modelo original. Assine somente após conferir.</p>
+<div class="total"><div><span>Volume total calculado</span><strong id="total">—</strong></div><small>Somatório das frações informadas</small></div>
+<div id="resultados"></div>
+
+</div>
+<div class="panel"><div class="section-head"><h2>Conferência</h2><span id="qtdPendencias" class="count">—</span></div><div id="alertas" class="alerts" aria-live="polite"></div></div>
+<div class="panel"><div class="section-head"><h2>Documentação</h2></div><ul id="documentos" class="checklist"></ul><p class="hint">O formulário não substitui o projeto, a responsabilidade técnica nem a análise municipal.</p></div>
+</aside>
+</div>
+<footer>Processamento local no navegador. Nenhum dado é enviado. <a href="https://www.pmf.sc.gov.br/arquivos/arquivos/pdf/13_08_2024_15.52.12.893e1b67098c2f5c9b6704da2fe84ca0.pdf" target="_blank" rel="noopener noreferrer">Consultar OT 02/2024</a>.</footer>
+</main>
+<script src="assets/pdf-lib.bundle.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
